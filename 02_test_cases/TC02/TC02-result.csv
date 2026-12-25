@@ -1,0 +1,91 @@
+﻿Block,Kind,Field,Value
+TC02,Document,is_expected,true
+TC02,Document,document_type,Travel Authorization & Expense Claim Form
+TC02,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC02
+
+| Employee Name | Ananya Rao | Employee ID | EMP-2041 |
+|---|---|---|---|
+| Department | Cloud Engineering | Destination City | Bengaluru |
+| Approved Start Date | 2026-11-10 | Approved End Date | 2026-11-13 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC02-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹13,440 |
+| Event / Cab Receipt | ₹1,800 |
+| Total Claimed Reimbursement | ₹15,240 |
+
+Manager Approval: Approved & Signed by Suresh Nair on 2026-11-10 |
+manager_approved: true
+
+Synthetic test document (TC02) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Bengaluru
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC02
+
+| Guest Name | Ananya Rao | Invoice Number | INV-HTML-TC02 |
+|---|---|---|---|
+| Check-in Date | 2026-11-10 | Check-out Date | 2026-11-12 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹12,000 |
+| GST (12%) | ₹1,440 |
+| Grand Total (INR) | ₹13,440 |
+
+Synthetic hotel tax invoice (TC02). All values are fictional.
+
+---
+
+*Page 3*
+
+# Airport Cab Receipt
+Payment Confirmation / Receipt
+
+RCP-TC02
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Ananya Rao |
+| Receipt Date | 2026-11-12 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,800 |
+
+Synthetic secondary expense receipt (TC02)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC02
+All Fields,Extract,employee_name,Ananya Rao
+All Fields,Extract,employee_id,EMP2041
+All Fields,Extract,department,Cloud Engineering
+All Fields,Extract,destination_city,Bengaluru
+All Fields,Extract,approved_start_date,10/11/2026
+All Fields,Extract,approved_end_date,13/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC022026
+All Fields,Extract,reimbursement_amount,15240
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Ananya Rao
+All Fields,Extract,check_in_date,10/11/2026
+All Fields,Extract,check_out_date,12/11/2026
+All Fields,Extract,base_amount_inr,12000
+All Fields,Extract,gst_amount_inr,1440
+All Fields,Extract,grand_total_inr,13440
+All Fields,Extract,attendee_name,Ananya Rao
+All Fields,Extract,receipt_date,12/11/2026
+All Fields,Extract,total_paid_inr,1800
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC26,Document,is_expected,true
+TC26,Document,document_type,Travel Claim Form
+TC26,Document,reason,The header explicitly labels it a 'Travel Claim Form' for employee reimbursement.
+Doc2Markup,Parse,answer,"*Page 1*
+
+मेरिडियन सिस्टम्स प्राइवेट लिमिटेड
+यात्रा स्वीकृति एवं व्यय प्रतिपूर्ति प्रपत्र (Travel Claim Form)
+FORM TRV-01 | TC26
+
+| कर्मचारी का नाम | राजेश कुमार | कर्मचारी आईडी | EMP-9303 |
+|---|---|---|---|
+| विभाग | बिक्री विभाग | गंतव्य शहर | भोपाल |
+| स्वीकृत प्रारंभ तिथि | 2026-12-10 | स्वीकृत समाप्ति तिथि | 2026-12-12 |
+| स्वीकृत बजट सीमा (INR) | ₹18,000 | दावा संदर्भ संख्या | CLM-TC26-2026 |
+
+## व्यय विवरण (Claim Summary)
+
+| व्यय श्रेणी | राशि (INR) |
+|---|---|
+| होटल कर चालान (जीएसटी सहित) | ₹9,520 |
+| टेक्सी / सम्मेलन रसीद | ₹1,200 |
+| कुल दावा राशि | ₹10,720 |
+
+प्रबंधक स्वीकृति (Manager Approval): स्वीकृत एवं हस्ताक्षरित — दीपक शाह (2026-12-10) |
+manager_approved: true
+
+कृत्रिम हिंदी परीक्षण दस्तावेज (TC26) — Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+ग्रेंड होराइजन रेजीडेंसी, भोपाल
+INV-HTML-TC26
+जीएसटीआईएन: 27AABCG1234K1Z5 | कर चालान (TAX INVOICE)
+
+| अतिथि का नाम | अमित वर्मा | चालान संख्या | INV-HTML-TC26 |
+|---|---|---|---|
+| चेक-इन तिथि | 2026-12-10 | चेक-आउट तिथि | 2026-12-12 |
+
+| विवरण | राशि (INR) |
+|---|---|
+| कमरे का किराया (Room Charges) | ₹8,500 |
+| जीएसटी (12%) | ₹1,020 |
+| कुल राशि (Grand Total) | ₹9,520 |
+
+कृत्रिम हिंदी होटल कर चालान (TC26)। सभी विवरण काल्पनिक हैं।
+
+---
+
+*Page 3*
+
+टैक्सी भुगतान रसीद
+भुगतान पुष्टि / रसीद (Payment Receipt)
+RCP-TC26
+
+| यात्री / प्रतिभागी का नाम | राजेश कुमार |
+|---|---|
+| रसीद की तिथि | 2026-12-11 |
+| भुगतान का माध्यम | कॉर्पोरेट यूपीआई / कार्ड |
+| कुल भुगतान (Total Paid INR) | ₹1,200 |
+
+कृत्रिम हिंदी रसीद (TC26) — बहुभाषी ओसीआर परीक्षण के लिए।"
+All Fields,Extract,company_name,मेरिडियन सिस्टम्स प्राइवेट लिमिटेड
+All Fields,Extract,form_number,TRV01TC26
+All Fields,Extract,employee_name,राजेश कुमार
+All Fields,Extract,employee_id,EMP9303
+All Fields,Extract,department,बिक्री विभाग
+All Fields,Extract,destination_city,भोपाल
+All Fields,Extract,approved_start_date,10/12/2026
+All Fields,Extract,approved_end_date,12/12/2026
+All Fields,Extract,approved_budget_cap,18000
+All Fields,Extract,claim_reference,CLMTC262026
+All Fields,Extract,reimbursement_amount,10720
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,अमित वर्मा
+All Fields,Extract,check_in_date,10/12/2026
+All Fields,Extract,check_out_date,12/12/2026
+All Fields,Extract,base_amount_inr,8500
+All Fields,Extract,gst_amount_inr,1020
+All Fields,Extract,grand_total_inr,9520
+All Fields,Extract,attendee_name,राजेश कुमार
+All Fields,Extract,receipt_date,11/12/2026
+All Fields,Extract,total_paid_inr,1200
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

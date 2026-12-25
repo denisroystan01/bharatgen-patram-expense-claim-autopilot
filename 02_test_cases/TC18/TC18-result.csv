@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC18,Document,is_expected,true
+TC18,Document,document_type,Travel Authorization & Expense Claim Form
+TC18,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+FORM TRV-01 | TC18
+Travel Authorization & Expense Claim Form
+
+| Employee Name | Tanvi Deshpande | Employee ID | EMP-8840 |
+|---|---|---|---|
+| Department | Product Ops | Destination City | Pune |
+| Approved Start Date | 2026-11-18 | Approved End Date | 2026-11-20 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC18-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,640 |
+| Event / Cab Receipt | ₹1,450 |
+| Total Claimed Reimbursement | ₹12,090 |
+
+**Manager Approval:** Approved & Signed by Rohan Joshi on 2026-11-18 |
+manager_approved: true
+
+Synthetic test document (TC18) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Pune
+GSTIN: 27AAABCG1234K1Z5 | TAX INVOICE
+
+| Guest Name | Name Designation | Invoice Number | Date with GSTIN |
+|---|---|---|---|
+| Check-in Date | 2026-11-18 | Check-out Date | 2026-11-20 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | 4,00,000 |
+| GST (12%) | 48,000 |
+| Grand Total (INR) | 4,48,000 |
+
+*Subject to tax invoice (TIN), all values are in Indian Rupees.*
+
+---
+
+*Page 3*
+
+# Airport Cab Receipt
+Payment Confirmation / Receipt
+
+RCP-TC18
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Tanvi Deshpande |
+| Receipt Date | 2026-11-19 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,450 |
+
+Synthetic secondary expense receipt (TC18)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC18
+All Fields,Extract,employee_name,Tanvi Deshpande
+All Fields,Extract,employee_id,EMP8840
+All Fields,Extract,department,Product Ops
+All Fields,Extract,destination_city,Pune
+All Fields,Extract,approved_start_date,18/11/2026
+All Fields,Extract,approved_end_date,20/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC182026
+All Fields,Extract,reimbursement_amount,12090
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,true
+All Fields,Extract,guest_name,Tanvi Deshpande
+All Fields,Extract,check_in_date,18/11/2026
+All Fields,Extract,check_out_date,20/11/2026
+All Fields,Extract,base_amount_inr,10640
+All Fields,Extract,gst_amount_inr,1450
+All Fields,Extract,grand_total_inr,12190
+All Fields,Extract,attendee_name,Tanvi Deshpande
+All Fields,Extract,receipt_date,19/11/2026
+All Fields,Extract,total_paid_inr,1450
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

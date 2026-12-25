@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC24,Document,is_expected,true
+TC24,Document,document_type,Synthetic test document
+TC24,Document,reason,The footer explicitly labels it a synthetic test document for the Travel & Expense Reimbursement Audit.
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+FORM TRV-01 | TC24
+Travel Authorization & Expense Claim Form
+
+| Employee Name | राजेश कुमार | Employee ID | EMP-9101 |
+|---|---|---|---|
+| Department | Engineering | Destination City | लखनऊ (Lucknow) |
+| Approved Start Date | 2026-12-05 | Approved End Date | 2026-12-07 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC24-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,080 |
+| Event / Cab Receipt | ₹1,400 |
+| Total Claimed Reimbursement | ₹11,480 |
+
+**Manager Approval:** Approved & Signed by सुरेश नायर on 2026-12-05 |
+manager_approved: true
+
+Synthetic test document (TC24) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+# ग्रेंड होराइजन रेजीडेंसी, लखनऊ (Lucknow)
+INV-HTML-TC24
+जीएसटीआईएन: 27AABCG1234K1Z5 | कर चालान (TAX INVOICE)
+
+| अतिथि का नाम | राजेश कुमार | चालान संख्या | INV-HTML-TC24 |
+|---|---|---|---|
+| चेक-इन तिथि | 2026-12-05 | चेक-आउट तिथि | 2026-12-07 |
+
+| विवरण | राशि (INR) |
+|---|---|
+| कमरे का किराया (Room Charges) | ₹9,000 |
+| जीएसटी (12%) | ₹1,080 |
+| **कुल राशि (Grand Total)** | **₹10,080** |
+
+कृत्रिम हिंदी होटल कर चालान (TC24)। सभी विवरण काल्पनिक हैं।
+
+---
+
+*Page 3*
+
+एयरपोर्ट टैक्सी रसीद (Airport Cab Receipt)
+भुगतान पुष्टि / रसीद (Payment Receipt)
+RCP-TC24
+
+| यात्री / प्रतिभागी का नाम | राजेश कुमार |
+|---|---|
+| रसीद की तिथि | 2026-12-06 |
+| भुगतान का माध्यम | कॉर्पोरेट यूपीआई / कार्ड |
+| कुल भुगतान (Total Paid INR) | ₹1,400 |
+
+कृत्रिम हिंदी रसीद (TC24) — बहुभाषी ओसीआर परीक्षण के लिए।"
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC24
+All Fields,Extract,employee_name,राजेश कुमार
+All Fields,Extract,employee_id,EMP9101
+All Fields,Extract,department,Engineering
+All Fields,Extract,destination_city,लखनऊ (Lucknow)
+All Fields,Extract,approved_start_date,05/12/2026
+All Fields,Extract,approved_end_date,07/12/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC242026
+All Fields,Extract,reimbursement_amount,11480
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,राजेश कुमार
+All Fields,Extract,check_in_date,05/12/2026
+All Fields,Extract,check_out_date,07/12/2026
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,1080
+All Fields,Extract,grand_total_inr,10080
+All Fields,Extract,attendee_name,राजेश कुमार
+All Fields,Extract,receipt_date,06/12/2026
+All Fields,Extract,total_paid_inr,1400
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

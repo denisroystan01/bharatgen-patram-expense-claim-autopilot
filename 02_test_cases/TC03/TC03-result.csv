@@ -1,0 +1,91 @@
+﻿Block,Kind,Field,Value
+TC03,Document,is_expected,true
+TC03,Document,document_type,Travel Authorization & Expense Claim Form
+TC03,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC03
+
+| Employee Name | Rohan Kulkarni | Employee ID | EMP-3108 |
+|---|---|---|---|
+| Department | Product | Destination City | Hyderabad |
+| Approved Start Date | 2026-11-15 | Approved End Date | 2026-11-18 |
+| Approved Budget Cap (INR) | ₹18,000 | Claim Reference | CLM-TC03-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹11,200 |
+| Event / Cab Receipt | ₹1,650 |
+| Total Claimed Reimbursement | ₹12,850 |
+
+**Manager Approval:** Approved & Signed by Meera Joshi on 2026-11-15 |
+manager_approved: true
+
+Synthetic test document (TC03) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+# Grand Horizon Residency, Hyderabad
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+
+INV-HTML-TC03
+
+| Guest Name | Rohan Kulkarni | Invoice Number | INV-HTML-TC03 |
+|---|---|---|---|
+| Check-in Date | 2026-11-15 | Check-out Date | 2026-11-17 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹10,000 |
+| GST (12%) | ₹1,200 |
+| **Grand Total (INR)** | **₹11,200** |
+
+Synthetic hotel tax invoice (TC03). All values are fictional.
+
+---
+
+*Page 3*
+
+# Prepaid Airport Cab Receipt
+Payment Confirmation / Receipt
+RCP-TC03
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Rohan Kulkarni |
+| Receipt Date | 2026-11-17 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,650 |
+
+Synthetic secondary expense receipt (TC03)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC03
+All Fields,Extract,employee_name,Rohan Kulkarni
+All Fields,Extract,employee_id,EMP3108
+All Fields,Extract,department,Product
+All Fields,Extract,destination_city,Hyderabad
+All Fields,Extract,approved_start_date,15/11/2026
+All Fields,Extract,approved_end_date,18/11/2026
+All Fields,Extract,approved_budget_cap,18000
+All Fields,Extract,claim_reference,CLMTC032026
+All Fields,Extract,reimbursement_amount,12850
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Rohan Kulkarni
+All Fields,Extract,check_in_date,15/11/2026
+All Fields,Extract,check_out_date,17/11/2026
+All Fields,Extract,base_amount_inr,10000
+All Fields,Extract,gst_amount_inr,1200
+All Fields,Extract,grand_total_inr,11200
+All Fields,Extract,attendee_name,Rohan Kulkarni
+All Fields,Extract,receipt_date,17/11/2026
+All Fields,Extract,total_paid_inr,1650
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

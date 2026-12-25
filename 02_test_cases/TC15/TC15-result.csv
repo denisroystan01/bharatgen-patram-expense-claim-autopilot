@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC15,Document,is_expected,true
+TC15,Document,document_type,Travel Authorization & Expense Claim Form
+TC15,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC15
+
+| Employee Name | Gaurav Mehta | Employee ID | EMP-3671 |
+|---|---|---|---|
+| Department | QA | Destination City | Ahmedabad |
+| Approved Start Date | 2026-11-11 | Approved End Date | 2026-11-13 |
+| Approved Budget Cap (INR) | ₹16,000 | Claim Reference | CLM-TC15-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹8,400 |
+| Event / Cab Receipt | Not Attached |
+| Total Claimed Reimbursement | ₹8,400 |
+
+Manager Approval: Approved & Signed by Amit Patel on 2026-11-11 | manager_approved: true
+
+Synthetic test document (TC15) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Ahmedabad
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC15
+
+| Guest Name | Gaurav Mehta | Invoice Number | INV-HTML-TC15 |
+|---|---|---|---|
+| Check-in Date | 2026-11-11 | Check-out Date | 2026-11-13 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹7,500 |
+| GST (12%) | ₹900 |
+| Grand Total (INR) | ₹8,400 |
+
+Synthetic hotel tax invoice (TC15). All values are fictional.
+
+---
+
+*Page 3*
+
+State Electricity Distribution Co.
+Domestic Power Supply Bill (Unrelated Document)
+BILL-EL-99201
+
+| | |
+|---|---|
+| Consumer Name | Gaurav Mehta (Residence) |
+| Billing Month | October 2026 |
+| Units Consumed | 214 kWh |
+| Net Amount Payable (INR) | ₹1,840 |
+
+Wrong document intentionally attached for negative-case testing (TC15)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC15
+All Fields,Extract,employee_name,Gaurav Mehta
+All Fields,Extract,employee_id,EMP3671
+All Fields,Extract,department,QA
+All Fields,Extract,destination_city,Ahmedabad
+All Fields,Extract,approved_start_date,11/11/2026
+All Fields,Extract,approved_end_date,13/11/2026
+All Fields,Extract,approved_budget_cap,16000
+All Fields,Extract,claim_reference,CLMTC152026
+All Fields,Extract,reimbursement_amount,8400
+All Fields,Extract,docs_present,"travel_form, hotel_invoice"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Gaurav Mehta
+All Fields,Extract,check_in_date,11/11/2026
+All Fields,Extract,check_out_date,13/11/2026
+All Fields,Extract,base_amount_inr,7500
+All Fields,Extract,gst_amount_inr,900
+All Fields,Extract,grand_total_inr,8400
+All Fields,Extract,attendee_name,
+All Fields,Extract,receipt_date,
+All Fields,Extract,total_paid_inr,
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

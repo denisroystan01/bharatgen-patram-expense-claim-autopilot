@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC21,Document,is_expected,true
+TC21,Document,document_type,Travel Authorization & Expense Claim Form
+TC21,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+FORM TRV-01 | TC21
+Travel Authorization & Expense Claim Form
+
+| Employee Name | Vikram Deshmukh | Employee ID | EMP-5519 |
+|---|---|---|---|
+| Department | Platform | Destination City | Pune |
+| Approved Start Date | 2026-11-10 | Approved End Date | 2026-11-12 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC21-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,080 |
+| Event / Cab Receipt | ₹1,600 |
+| Total Claimed Reimbursement | ₹11,680 |
+
+**Manager Approval:** Approved & Signed by Nitin Kulkarni on 2026-11-10 |
+manager_approved: true
+
+Synthetic test document (TC21) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+# Grand Horizon Residency, Pune
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+
+INV-HTML-TC21
+
+| Guest Name | Vikram Deshmukh | Invoice Number | INV-HTML-TC21 |
+|---|---|---|---|
+| Check-in Date | 2026-11-10 | Check-out Date | 2026-11-12 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹9,000 |
+| GST (12%) | ₹1,080 |
+| **Grand Total (INR)** | **₹10,080** |
+
+Synthetic hotel tax invoice (TC21). All values are fictional.
+
+---
+
+*Page 3*
+
+# Airport Cab Receipt
+Payment Confirmation / Receipt
+RCP-TC21
+
+| Attendee / Passenger Name | Vikram Deshmukh |
+| :--- | :--- |
+| Receipt Date | 2026-11-14 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,600 |
+
+Synthetic secondary expense receipt (TC21)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC21
+All Fields,Extract,employee_name,Vikram Deshmukh
+All Fields,Extract,employee_id,EMP5519
+All Fields,Extract,department,Platform
+All Fields,Extract,destination_city,Pune
+All Fields,Extract,approved_start_date,10/11/2026
+All Fields,Extract,approved_end_date,12/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC212026
+All Fields,Extract,reimbursement_amount,11680
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Vikram Deshmukh
+All Fields,Extract,check_in_date,10/11/2026
+All Fields,Extract,check_out_date,12/11/2026
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,1080
+All Fields,Extract,grand_total_inr,10080
+All Fields,Extract,attendee_name,Vikram Deshmukh
+All Fields,Extract,receipt_date,14/11/2026
+All Fields,Extract,total_paid_inr,1600
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

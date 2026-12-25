@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC05,Document,is_expected,true
+TC05,Document,document_type,Travel Authorization & Expense Claim Form
+TC05,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC05
+
+| Employee Name | Arjun Verma | Employee ID | EMP-4420 |
+|---|---|---|---|
+| Department | AI Platform | Destination City | Mumbai |
+| Approved Start Date | 2026-12-01 | Approved End Date | 2026-12-03 |
+| Approved Budget Cap (INR) | ₹25,000 | Claim Reference | CLM-TC05-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹17,700 |
+| Event / Cab Receipt | ₹4,500 |
+| Total Claimed Reimbursement | ₹22,200 |
+
+**Manager Approval:** Approved & Signed by Kavita Desai on 2026-12-01 |
+manager_approved: true
+
+Synthetic test document (TC05) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Mumbai
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC05
+
+| Guest Name | Arjun Verma | Invoice Number | INV-HTML-TC05 |
+|---|---|---|---|
+| Check-in Date | 2026-12-01 | Check-out Date | 2026-12-03 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹15,000 |
+| GST (18%) | ₹2,700 |
+| Grand Total (INR) | ₹17,700 |
+
+Synthetic hotel tax invoice (TC05). All values are fictional.
+
+---
+
+*Page 3*
+
+# Developer Conference Receipt
+Payment Confirmation / Receipt
+RCP-TC05
+
+| Attendee / Passenger Name | Arjun Verma |
+| :--- | :--- |
+| Receipt Date | 2026-12-02 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹4,500 |
+
+Synthetic secondary expense receipt (TC05)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC05
+All Fields,Extract,employee_name,Arjun Verma
+All Fields,Extract,employee_id,EMP4420
+All Fields,Extract,department,AI Platform
+All Fields,Extract,destination_city,Mumbai
+All Fields,Extract,approved_start_date,01/12/2026
+All Fields,Extract,approved_end_date,03/12/2026
+All Fields,Extract,approved_budget_cap,25000
+All Fields,Extract,claim_reference,CLMTC052026
+All Fields,Extract,reimbursement_amount,22200
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Arjun Verma
+All Fields,Extract,check_in_date,01/12/2026
+All Fields,Extract,check_out_date,03/12/2026
+All Fields,Extract,base_amount_inr,15000
+All Fields,Extract,gst_amount_inr,2700
+All Fields,Extract,grand_total_inr,17700
+All Fields,Extract,attendee_name,Arjun Verma
+All Fields,Extract,receipt_date,02/12/2026
+All Fields,Extract,total_paid_inr,4500
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

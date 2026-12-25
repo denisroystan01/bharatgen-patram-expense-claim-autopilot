@@ -1,0 +1,4 @@
+﻿Block,Kind,Field,Value
+TC17,Document,is_expected,false
+TC17,Document,document_type,Airport Cab Receipt
+TC17,Document,reason,"It is a payment confirmation receipt for a taxi ride, not a reimbursement form."

@@ -1,0 +1,93 @@
+﻿Block,Kind,Field,Value
+TC12,Document,is_expected,true
+TC12,Document,document_type,Travel Authorization & Expense Claim Form
+TC12,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC12
+
+| Employee Name | Pooja Bhatt | Employee ID | EMP-9033 |
+|---|---|---|---|
+| Department | Legal | Destination City | Pune |
+| Approved Start Date | 2026-11-19 | Approved End Date | 2026-11-21 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC12-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,640 |
+| Event / Cab Receipt | ₹2,200 |
+| Total Claimed Reimbursement | ₹12,840 |
+
+**Manager Approval:** Approved & Signed by Nitin Gadkari on 2026-11-19 |
+manager_approved: true
+
+Synthetic test document (TC12) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Pune
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC12
+
+| Guest Name | Pooja Bhatt | Invoice Number | INV-HTML-TC12 |
+|---|---|---|---|
+| Check-in Date | 2026-11-19 | Check-out Date | 2026-11-21 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹9,500 |
+| GST (12%) | ₹1,140 |
+| Grand Total (INR) | ₹10,640 |
+
+Synthetic hotel tax invoice (TC12). All values are fictional.
+
+RECEIVED & VERIFIED
+ACCOUNTS DESK
+
+---
+
+*Page 3*
+
+# Workshop Receipt
+Payment Confirmation / Receipt
+RCP-TC12
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Pooja Bhatt |
+| Receipt Date | 2026-11-20 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹2,200 |
+
+Synthetic secondary expense receipt (TC12)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC12
+All Fields,Extract,employee_name,Pooja Bhatt
+All Fields,Extract,employee_id,EMP9033
+All Fields,Extract,department,Legal
+All Fields,Extract,destination_city,Pune
+All Fields,Extract,approved_start_date,19/11/2026
+All Fields,Extract,approved_end_date,21/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC122026
+All Fields,Extract,reimbursement_amount,12840
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Pooja Bhatt
+All Fields,Extract,check_in_date,19/11/2026
+All Fields,Extract,check_out_date,21/11/2026
+All Fields,Extract,base_amount_inr,9500
+All Fields,Extract,gst_amount_inr,1140
+All Fields,Extract,grand_total_inr,10640
+All Fields,Extract,attendee_name,Pooja Bhatt
+All Fields,Extract,receipt_date,20/11/2026
+All Fields,Extract,total_paid_inr,2200
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

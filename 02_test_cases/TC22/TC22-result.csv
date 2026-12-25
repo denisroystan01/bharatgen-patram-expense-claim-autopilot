@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC22,Document,is_expected,true
+TC22,Document,document_type,Travel Authorization & Expense Claim Form
+TC22,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+FORM TRV-01 | TC22
+Travel Authorization & Expense Claim Form
+
+| Employee Name | Meghna Kapoor | Employee ID | EMP-6620 |
+|---|---|---|---|
+| Department | Data Science | Destination City | Delhi |
+| Approved Start Date | 2026-11-16 | Approved End Date | 2026-11-18 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC22-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹9,520 |
+| Event / Cab Receipt | ₹2,400 |
+| Total Claimed Reimbursement | ₹11,920 |
+
+**Manager Approval:** Approved & Signed by Amit Patel on 2026-11-16 |
+manager_approved: true
+
+Synthetic test document (TC22) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+# Grand Horizon Residency, Delhi
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+
+INV-HTML-TC22
+
+| Guest Name | Meghna Kapoor | Invoice Number | INV-HTML-TC22 |
+|---|---|---|---|
+| Check-in Date | | Check-out Date | 2026-11-18 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹8,500 |
+| GST (12%) | ₹1,020 |
+| **Grand Total (INR)** | **₹9,520** |
+
+Synthetic hotel tax invoice (TC22). All values are fictional.
+
+---
+
+*Page 3*
+
+# Workshop Receipt
+Payment Confirmation / Receipt
+RCP-TC22
+
+| Attendee / Passenger Name | Meghna Kapoor |
+| :--- | :--- |
+| Receipt Date | 2026-11-17 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹2,400 |
+
+Synthetic secondary expense receipt (TC22)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC22
+All Fields,Extract,employee_name,Meghna Kapoor
+All Fields,Extract,employee_id,EMP6620
+All Fields,Extract,department,Data Science
+All Fields,Extract,destination_city,Delhi
+All Fields,Extract,approved_start_date,16/11/2026
+All Fields,Extract,approved_end_date,18/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC222026
+All Fields,Extract,reimbursement_amount,11920
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Meghna Kapoor
+All Fields,Extract,check_in_date,
+All Fields,Extract,check_out_date,18/11/2026
+All Fields,Extract,base_amount_inr,8500
+All Fields,Extract,gst_amount_inr,1020
+All Fields,Extract,grand_total_inr,9520
+All Fields,Extract,attendee_name,Meghna Kapoor
+All Fields,Extract,receipt_date,17/11/2026
+All Fields,Extract,total_paid_inr,2400
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

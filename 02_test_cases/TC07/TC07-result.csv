@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC07,Document,is_expected,true
+TC07,Document,document_type,Travel Authorization & Expense Claim Form
+TC07,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC07
+
+| Employee Name | Karthik Nair | Employee ID | EMP-3304 |
+|---|---|---|---|
+| Department | Sales | Destination City | Kochi |
+| Approved Start Date | 2026-11-12 | Approved End Date | 2026-11-15 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC07-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,080 |
+| Event / Cab Receipt | ₹2,500 |
+| Total Claimed Reimbursement | ₹12,580 |
+
+**Manager Approval:** Approved & Signed by Deepak Shah on 2026-11-12 |
+manager_approved: true
+
+Synthetic test document (TC07) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Kochi
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC07
+
+| Guest Name | Karthik Nair | Invoice Number | INV-HTML-TC07 |
+|---|---|---|---|
+| Check-in Date | 2026-11-10 | Check-out Date | 2026-11-14 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹9,000 |
+| GST (12%) | ₹1,080 |
+| Grand Total (INR) | ₹10,080 |
+
+Synthetic hotel tax invoice (TC07). All values are fictional.
+
+---
+
+*Page 3*
+
+# Client Event Receipt
+Payment Confirmation / Receipt
+RCP-TC07
+
+| Attendee / Passenger Name | Karthik Nair |
+| :--- | :--- |
+| Receipt Date | 2026-11-13 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹2,500 |
+
+Synthetic secondary expense receipt (TC07)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC07
+All Fields,Extract,employee_name,Karthik Nair
+All Fields,Extract,employee_id,EMP3304
+All Fields,Extract,department,Sales
+All Fields,Extract,destination_city,Kochi
+All Fields,Extract,approved_start_date,12/11/2026
+All Fields,Extract,approved_end_date,15/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC072026
+All Fields,Extract,reimbursement_amount,12580
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Karthik Nair
+All Fields,Extract,check_in_date,10/11/2026
+All Fields,Extract,check_out_date,14/11/2026
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,1080
+All Fields,Extract,grand_total_inr,10080
+All Fields,Extract,attendee_name,Karthik Nair
+All Fields,Extract,receipt_date,13/11/2026
+All Fields,Extract,total_paid_inr,2500
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

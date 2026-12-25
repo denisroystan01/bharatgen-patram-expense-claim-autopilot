@@ -1,0 +1,114 @@
+{
+  "workflow": "Expense Claim Autopilot",
+  "ranAt": "2026-12-25T08:43:30.704Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "2 of 14 checks failed: All Fields: company_name was read; All Fields: employee_name was read."
+    },
+    "rules": [
+      {
+        "id": "8qf5m3i",
+        "label": "All Fields: check_in_date was read",
+        "status": "flag",
+        "detail": "All Fields: check_in_date was not found on the page."
+      },
+      {
+        "id": "8y8ldro",
+        "label": "All Fields: check_out_date was read",
+        "status": "flag",
+        "detail": "All Fields: check_out_date was not found on the page."
+      },
+      {
+        "id": "opk79qf",
+        "label": "All Fields: gst_amount_inr was read",
+        "status": "flag",
+        "detail": "All Fields: gst_amount_inr was not found on the page."
+      },
+      {
+        "id": "gc6f7ch",
+        "label": "All Fields: receipt_date was read",
+        "status": "flag",
+        "detail": "All Fields: receipt_date was not found on the page."
+      },
+      {
+        "id": "z9omfwy",
+        "label": "All Fields: total_paid_inr was read",
+        "status": "flag",
+        "detail": "All Fields: total_paid_inr was not found on the page."
+      },
+      {
+        "id": "9pi92vi",
+        "label": "All Fields: company_name was read",
+        "status": "fail",
+        "detail": "All Fields: company_name was not found on the page."
+      },
+      {
+        "id": "u735byp",
+        "label": "All Fields: employee_name was read",
+        "status": "fail",
+        "detail": "All Fields: employee_name was not found on the page."
+      },
+      {
+        "id": "jo4w29u",
+        "label": "All Fields: docs_present contains travel_form",
+        "status": "flag",
+        "detail": "All Fields: docs_present was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "8q0ogan",
+        "label": "All Fields: docs_present contains hotel_invoice",
+        "status": "flag",
+        "detail": "All Fields: docs_present was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "i0tzu9p",
+        "label": "All Fields: docs_present contains receipt",
+        "status": "flag",
+        "detail": "All Fields: docs_present was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "1quwh91",
+        "label": "All Fields: manager_approved equals true",
+        "status": "flag",
+        "detail": "All Fields: manager_approved was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "fq04vod",
+        "label": "All Fields: guest_name is the same name as All Fields: employee_name",
+        "status": "flag",
+        "detail": "All Fields: guest_name was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "68ps4e8",
+        "label": "All Fields: base_amount_inr was read",
+        "status": "flag",
+        "detail": "All Fields: base_amount_inr was not found on the page."
+      },
+      {
+        "id": "pvb9b7q",
+        "label": "All Fields: grand_total_inr was read",
+        "status": "flag",
+        "detail": "All Fields: grand_total_inr was not found on the page."
+      }
+    ],
+    "figures": []
+  },
+  "blocks": [
+    {
+      "id": "szmbbf8",
+      "title": "TC17",
+      "type": "document",
+      "status": "done",
+      "facts": {
+        "is_expected": false,
+        "document_type": "Airport Cab Receipt",
+        "reason": "It is a payment confirmation receipt for a taxi ride, not a reimbursement form."
+      },
+      "text": "{\n  \"is_expected\": false,\n  \"document_type\": \"Airport Cab Receipt\",\n  \"reason\": \"It is a payment confirmation receipt for a taxi ride, not a reimbursement form.\"\n}",
+      "note": "This looks like Airport Cab Receipt, not Employee travel and expense reimbursement document(s). The workflow stopped here.",
+      "error": null
+    }
+  ]
+}

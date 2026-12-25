@@ -1,0 +1,76 @@
+﻿Block,Kind,Field,Value
+TC19,Document,is_expected,true
+TC19,Document,document_type,Travel Authorization & Expense Claim Form
+TC19,Document,reason,The header explicitly labels it a Travel Authorization & Expense Claim Form for an employee's trip.
+Doc2Markup,Parse,answer,"*Page 1*
+
+# Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+
+FORM TRV-01 | TC19
+
+| | |
+|---|---|
+| Employee Name | Kabir Malhotra |
+| Employee ID | EMP-9912 |
+| Department | AI Engineering |
+| Destination City | Bengaluru |
+| Approved Start Date | 2026-11-21 |
+| Approved End Date | 2026-11-23 |
+| Approved Budget Cap (INR) | INR 22,000 |
+| Hotel Tax Invoice (INR) | INR 11,760 |
+| Event / Cab Receipt (INR) | INR 2,800 |
+| Manager Approval | Approved by Suresh Nair (true) |
+
+Rasterized Image-only page (non-selectable text) for OCR verification.
+
+---
+
+*Page 2*
+
+[No extractable content]
+
+---
+
+*Page 3*
+
+# Grand Horizon Residency, Bengaluru
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTL-TC19
+
+| | |
+|---|---|
+| Guest Name | Kabir Malhotra |
+| Invoice Number | INV-HTL-TC19 |
+| Check-in Date | 2026-11-21 |
+| Check-out Date | 2026-11-23 |
+| Room Charges (INR) | INR 10,500 |
+| GST (12%) | INR 1,260 |
+| Grand Total (INR) | INR 11,760 |
+
+Rasterized Image-only page (non-selectable text) for OCR verification.
+
+---
+
+*Page 4*
+
+# Conference Pass Receipt
+Payment Confirmation / Receipt
+
+RCP-TC19
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Kabir Malhotra |
+| Receipt Date | 2026-11-22 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | INR 2,800 |
+
+Rasterized Image-only page (non-selectable text) for OCR verification.
+
+---
+
+*Page 5*
+
+[No extractable content]"
+All Fields,Extract,status,A question can include up to 4 pages. Each page uses a lot of the model's memory.

@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC09,Document,is_expected,true
+TC09,Document,document_type,Travel Authorization & Expense Claim Form
+TC09,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC09
+
+| Employee Name | Siddharth Jain | Employee ID | EMP-6102 |
+|---|---|---|---|
+| Department | Backend | Destination City | Jaipur |
+| Approved Start Date | 2026-11-22 | Approved End Date | 2026-11-24 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC09-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹11,200 |
+| Event / Cab Receipt | ₹2,000 |
+| Total Claimed Reimbursement | ₹13,200 |
+
+**Manager Approval:** Approved & Signed by Priya Kapoor on 2026-11-22 |
+manager_approved: true
+
+Synthetic test document (TC09) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Jaipur
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC09
+
+| Guest Name | Siddharth Jain | Invoice Number | INV-HTML-TC09 |
+|---|---|---|---|
+| Check-in Date | 2026-11-22 | Check-out Date | 2026-11-24 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹10,000 |
+| GST (12%) | GST not shown |
+| Grand Total (INR) | ₹11,200 |
+
+Synthetic hotel tax invoice (TC09). All values are fictional.
+
+---
+
+*Page 3*
+
+# Conference Pass Receipt
+Payment Confirmation / Receipt
+
+RCP-TC09
+
+| Attendee / Passenger Name | Siddharth Jain |
+| :--- | :--- |
+| Receipt Date | 2026-11-23 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹2,000 |
+
+Synthetic secondary expense receipt (TC09)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC09
+All Fields,Extract,employee_name,Siddharth Jain
+All Fields,Extract,employee_id,EMP6102
+All Fields,Extract,department,Backend
+All Fields,Extract,destination_city,Jaipur
+All Fields,Extract,approved_start_date,22/11/2026
+All Fields,Extract,approved_end_date,24/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC092026
+All Fields,Extract,reimbursement_amount,13200
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Siddharth Jain
+All Fields,Extract,check_in_date,22/11/2026
+All Fields,Extract,check_out_date,24/11/2026
+All Fields,Extract,base_amount_inr,10000
+All Fields,Extract,gst_amount_inr,
+All Fields,Extract,grand_total_inr,11200
+All Fields,Extract,attendee_name,Siddharth Jain
+All Fields,Extract,receipt_date,23/11/2026
+All Fields,Extract,total_paid_inr,2000
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

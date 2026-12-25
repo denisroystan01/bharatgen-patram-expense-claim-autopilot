@@ -1,0 +1,123 @@
+﻿Block,Kind,Field,Value
+TC01,Document,is_expected,true
+TC01,Document,document_type,Travel Authorization & Expense Claim Form
+TC01,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the body contains trip details, a compliance checklist, and a claim summary with reimbursement amounts."
+Doc2Markup,Parse,answer,"*Page 1*
+
+ACME TECH INDIA PVT. LTD.
+Travel Authorization & Expense Claim Form
+DOC 1 / FORM TRV-01
+
+## 1. Employee & Trip Details
+
+| Field | Value | Field | Value |
+|---|---|---|---|
+| Employee Name | Aarav Kulkarni | Employee ID | EMP-4012 |
+| Department | Cloud Engineering | Destination City | Bengaluru |
+| Approved Start Date | 2026-12-08 | Approved End Date | 2026-12-10 |
+| Approved Budget Cap | ₹18,000.00 | Claim Reference | CLM-TC01-2026 |
+
+## 2. Policy Compliance Checklist
+
+| Policy Requirement | Status |
+|---|---|
+| Domestic travel economy/standard lodging only | Compliant |
+| Itemized GST tax invoice mandatory for hotel accommodation | Required |
+| Manager pre-approval required prior to travel booking | Approved |
+
+**Claim Summary:** Employee requests reimbursement of **₹14,580.00** (Hotel Tax Invoice: ₹10,080.00 + Conference Pass Receipt: ₹4,500.00) against an approved budget cap of **₹18,000.00**.
+
+Aarav Kulkarni
+Employee Signature
+Date: 2026-12-11
+
+S. Kulkarni (VP Engineering)
+Manager Approval
+Approved: 2026-11-28
+
+SYNTHETIC TEST DATA — TC01 TRAVEL & EXPENSE AUDIT PACKET
+Page 1 of 3
+
+---
+
+*Page 2*
+
+# DECCAN STAY SUITES
+Tax Invoice • GSTIN: 29SYNTH1234F1Z5 • Bengaluru, Karnataka
+
+DOC 2 / TAX INVOICE
+
+## 1. Invoice & Guest Details
+
+| Field | Value | Field | Value |
+|---|---|---|---|
+| Invoice Number | INV-BLR-8812 | Guest Name | Aarav Kulkarni |
+| Check-In Date | 2026-12-08 | Check-Out Date | 2026-12-10 |
+| Room Type | Standard Business Room | Number of Nights | 2 Nights |
+
+## 2. Itemized Charges
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges (₹4,500.00 × 2 nights) | ₹9,000.00 |
+| CGST (6%) | ₹540.00 |
+| SGST (6%) | ₹540.00 |
+| Grand Total (Paid via Corporate Card) | ₹10,080.00 |
+
+**Payment Confirmation:** Settled in full on 2026-12-10. This is a computer-generated synthetic tax invoice for testing purposes.
+
+SYNTHETIC TEST DATA — TC01 TRAVEL & EXPENSE AUDIT PACKET
+Page 2 of 3
+
+---
+
+*Page 3*
+
+# CONFERENCE PASS RECEIPT
+Official Payment Receipt • Bengaluru Tech Summit 2026
+
+DOC 3 / RECEIPT
+
+## 1. Attendee & Receipt Details
+
+| Field | Value | Field | Value |
+|---|---|---|---|
+| Receipt Number | CONF-2026-441 | Paid By / Attendee | Aarav Kulkarni |
+| Receipt Date | 2026-12-09 | Payment Mode | Corporate Card |
+
+## 2. Payment Breakdown
+
+| Item | Total Paid (INR) |
+|---|---|
+| Conference Pass — Full Day Technical Track (Bengaluru) | ₹4,500.00 |
+| **Total Paid** | **₹4,500.00** |
+
+**Status:** Payment Received & Confirmed. Valid for corporate expense reimbursement.
+
+SYNTHETIC TEST DATA — TC01 TRAVEL & EXPENSE AUDIT PACKET
+Page 3 of 3"
+All Fields,Extract,company_name,ACME TECH INDIA PVT. LTD.
+All Fields,Extract,form_number,TRV01
+All Fields,Extract,employee_name,Aarav Kulkarni
+All Fields,Extract,employee_id,EMP4012
+All Fields,Extract,department,Cloud Engineering
+All Fields,Extract,destination_city,Bengaluru
+All Fields,Extract,approved_start_date,08/12/2026
+All Fields,Extract,approved_end_date,10/12/2026
+All Fields,Extract,approved_budget_cap,18000
+All Fields,Extract,claim_reference,CLMTC012026
+All Fields,Extract,reimbursement_amount,14580
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Aarav Kulkarni
+All Fields,Extract,check_in_date,08/12/2026
+All Fields,Extract,check_out_date,10/12/2026
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,540
+All Fields,Extract,grand_total_inr,10800
+All Fields,Extract,attendee_name,Aarav Kulkarni
+All Fields,Extract,receipt_date,09/12/2026
+All Fields,Extract,total_paid_inr,4500
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

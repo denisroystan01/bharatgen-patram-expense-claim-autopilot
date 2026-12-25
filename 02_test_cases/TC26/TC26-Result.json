@@ -1,0 +1,181 @@
+{
+  "workflow": "Expense Claim Autopilot",
+  "ranAt": "2026-12-25T09:20:59.919Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "1 of 14 checks failed: All Fields: guest_name is the same name as All Fields: employee_name."
+    },
+    "rules": [
+      {
+        "id": "8qf5m3i",
+        "label": "All Fields: check_in_date was read",
+        "status": "pass",
+        "detail": "All Fields: check_in_date was read: 10/12/2026."
+      },
+      {
+        "id": "8y8ldro",
+        "label": "All Fields: check_out_date was read",
+        "status": "pass",
+        "detail": "All Fields: check_out_date was read: 12/12/2026."
+      },
+      {
+        "id": "opk79qf",
+        "label": "All Fields: gst_amount_inr was read",
+        "status": "pass",
+        "detail": "All Fields: gst_amount_inr was read: 1,020."
+      },
+      {
+        "id": "gc6f7ch",
+        "label": "All Fields: receipt_date was read",
+        "status": "pass",
+        "detail": "All Fields: receipt_date was read: 11/12/2026."
+      },
+      {
+        "id": "z9omfwy",
+        "label": "All Fields: total_paid_inr was read",
+        "status": "pass",
+        "detail": "All Fields: total_paid_inr was read: 1,200."
+      },
+      {
+        "id": "9pi92vi",
+        "label": "All Fields: company_name was read",
+        "status": "pass",
+        "detail": "All Fields: company_name was read: मेरिडियन सिस्टम्स प्राइवेट लिमिटेड."
+      },
+      {
+        "id": "u735byp",
+        "label": "All Fields: employee_name was read",
+        "status": "pass",
+        "detail": "All Fields: employee_name was read: राजेश कुमार."
+      },
+      {
+        "id": "jo4w29u",
+        "label": "All Fields: docs_present contains travel_form",
+        "status": "pass",
+        "detail": "All Fields: docs_present contains “travel_form”."
+      },
+      {
+        "id": "8q0ogan",
+        "label": "All Fields: docs_present contains hotel_invoice",
+        "status": "pass",
+        "detail": "All Fields: docs_present contains “hotel_invoice”."
+      },
+      {
+        "id": "i0tzu9p",
+        "label": "All Fields: docs_present contains receipt",
+        "status": "pass",
+        "detail": "All Fields: docs_present contains “receipt”."
+      },
+      {
+        "id": "1quwh91",
+        "label": "All Fields: manager_approved equals true",
+        "status": "pass",
+        "detail": "All Fields: manager_approved is True."
+      },
+      {
+        "id": "fq04vod",
+        "label": "All Fields: guest_name is the same name as All Fields: employee_name",
+        "status": "fail",
+        "detail": "All Fields: guest_name (अमित वर्मा) and All Fields: employee_name (राजेश कुमार) are 0% alike, below the 80% needed."
+      },
+      {
+        "id": "68ps4e8",
+        "label": "All Fields: base_amount_inr was read",
+        "status": "pass",
+        "detail": "All Fields: base_amount_inr was read: 8,500."
+      },
+      {
+        "id": "pvb9b7q",
+        "label": "All Fields: grand_total_inr was read",
+        "status": "pass",
+        "detail": "All Fields: grand_total_inr was read: 9,520."
+      }
+    ],
+    "figures": []
+  },
+  "blocks": [
+    {
+      "id": "szmbbf8",
+      "title": "TC26",
+      "type": "document",
+      "status": "done",
+      "facts": {
+        "is_expected": true,
+        "document_type": "Travel Claim Form",
+        "reason": "The header explicitly labels it a 'Travel Claim Form' for employee reimbursement."
+      },
+      "text": "{\n  \"is_expected\": true,\n  \"document_type\": \"Travel Claim Form\",\n  \"reason\": \"The header explicitly labels it a 'Travel Claim Form' for employee reimbursement.\"\n}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "9wifooe",
+      "title": "Doc2Markup",
+      "type": "parse",
+      "status": "done",
+      "facts": {},
+      "text": "*Page 1*\n\nमेरिडियन सिस्टम्स प्राइवेट लिमिटेड\nयात्रा स्वीकृति एवं व्यय प्रतिपूर्ति प्रपत्र (Travel Claim Form)\nFORM TRV-01 | TC26\n\n| कर्मचारी का नाम | राजेश कुमार | कर्मचारी आईडी | EMP-9303 |\n|---|---|---|---|\n| विभाग | बिक्री विभाग | गंतव्य शहर | भोपाल |\n| स्वीकृत प्रारंभ तिथि | 2026-12-10 | स्वीकृत समाप्ति तिथि | 2026-12-12 |\n| स्वीकृत बजट सीमा (INR) | ₹18,000 | दावा संदर्भ संख्या | CLM-TC26-2026 |\n\n## व्यय विवरण (Claim Summary)\n\n| व्यय श्रेणी | राशि (INR) |\n|---|---|\n| होटल कर चालान (जीएसटी सहित) | ₹9,520 |\n| टेक्सी / सम्मेलन रसीद | ₹1,200 |\n| कुल दावा राशि | ₹10,720 |\n\nप्रबंधक स्वीकृति (Manager Approval): स्वीकृत एवं हस्ताक्षरित — दीपक शाह (2026-12-10) |\nmanager_approved: true\n\nकृत्रिम हिंदी परीक्षण दस्तावेज (TC26) — Track 1: Travel & Expense Reimbursement Audit.\n\n---\n\n*Page 2*\n\nग्रेंड होराइजन रेजीडेंसी, भोपाल\nINV-HTML-TC26\nजीएसटीआईएन: 27AABCG1234K1Z5 | कर चालान (TAX INVOICE)\n\n| अतिथि का नाम | अमित वर्मा | चालान संख्या | INV-HTML-TC26 |\n|---|---|---|---|\n| चेक-इन तिथि | 2026-12-10 | चेक-आउट तिथि | 2026-12-12 |\n\n| विवरण | राशि (INR) |\n|---|---|\n| कमरे का किराया (Room Charges) | ₹8,500 |\n| जीएसटी (12%) | ₹1,020 |\n| कुल राशि (Grand Total) | ₹9,520 |\n\nकृत्रिम हिंदी होटल कर चालान (TC26)। सभी विवरण काल्पनिक हैं।\n\n---\n\n*Page 3*\n\nटैक्सी भुगतान रसीद\nभुगतान पुष्टि / रसीद (Payment Receipt)\nRCP-TC26\n\n| यात्री / प्रतिभागी का नाम | राजेश कुमार |\n|---|---|\n| रसीद की तिथि | 2026-12-11 |\n| भुगतान का माध्यम | कॉर्पोरेट यूपीआई / कार्ड |\n| कुल भुगतान (Total Paid INR) | ₹1,200 |\n\nकृत्रिम हिंदी रसीद (TC26) — बहुभाषी ओसीआर परीक्षण के लिए।\n",
+      "note": "Parsed 3 pages as Markdown.",
+      "error": null
+    },
+    {
+      "id": "nkoo5ll",
+      "title": "All Fields",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "company_name": "मेरिडियन सिस्टम्स प्राइवेट लिमिटेड",
+        "form_number": "TRV01TC26",
+        "employee_name": "राजेश कुमार",
+        "employee_id": "EMP9303",
+        "department": "बिक्री विभाग",
+        "destination_city": "भोपाल",
+        "approved_start_date": "10/12/2026",
+        "approved_end_date": "12/12/2026",
+        "approved_budget_cap": 18000,
+        "claim_reference": "CLMTC262026",
+        "reimbursement_amount": 10720,
+        "docs_present": "travel_form, hotel_invoice, receipt",
+        "manager_approved": "True",
+        "guest_name": "अमित वर्मा",
+        "check_in_date": "10/12/2026",
+        "check_out_date": "12/12/2026",
+        "base_amount_inr": 8500,
+        "gst_amount_inr": 1020,
+        "grand_total_inr": 9520,
+        "attendee_name": "राजेश कुमार",
+        "receipt_date": "11/12/2026",
+        "total_paid_inr": 1200
+      },
+      "text": "```json\n{\n  \"company_name\": \"मेरिडियन सिस्टम्स प्राइवेट लिमिटेड\",\n  \"form_number\": \"TRV-01TC26\",\n  \"employee_name\": \"राजेश कुमार\",\n  \"employee_id\": \"EMP-9303\",\n  \"department\": \"बिक्री विभाग\",\n  \"destination_city\": \"भोपाल\",\n  \"approved_start_date\": \"10/12/2026\",\n  \"approved_end_date\": \"12/12/2026\",\n  \"approved_budget_cap\": 18000,\n  \"claim_reference\": \"CLM-TC26-2026\",\n  \"reimbursement_amount\": 10720,\n  \"docs_present\": [\n    \"travel_form\",\n    \"hotel_invoice\",\n    \"receipt\"\n  ],\n  \"manager_approved\": true,\n  \"guest_name\": \"अमित वर्मा\",\n  \"check_in_date\": \"10/12/2026\",\n  \"check_out_date\": \"12/12/2026\",\n  \"base_amount_inr\": 8500,\n  \"gst_amount_inr\": 1020,\n  \"grand_total_inr\": 9520,\n  \"attendee_name\": \"राजेश कुमार\",\n  \"receipt_date\": \"11/12/2026\",\n  \"total_paid_inr\": 1200\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "zf3pr3v",
+      "title": "Check Fields",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "pvcn2qz",
+      "title": "Final review",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}

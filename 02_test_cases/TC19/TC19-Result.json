@@ -1,0 +1,134 @@
+{
+  "workflow": "Expense Claim Autopilot",
+  "ranAt": "2026-12-25T09:09:58.811Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "2 of 14 checks failed: All Fields: company_name was read; All Fields: employee_name was read."
+    },
+    "rules": [
+      {
+        "id": "8qf5m3i",
+        "label": "All Fields: check_in_date was read",
+        "status": "flag",
+        "detail": "All Fields: check_in_date was not found on the page."
+      },
+      {
+        "id": "8y8ldro",
+        "label": "All Fields: check_out_date was read",
+        "status": "flag",
+        "detail": "All Fields: check_out_date was not found on the page."
+      },
+      {
+        "id": "opk79qf",
+        "label": "All Fields: gst_amount_inr was read",
+        "status": "flag",
+        "detail": "All Fields: gst_amount_inr was not found on the page."
+      },
+      {
+        "id": "gc6f7ch",
+        "label": "All Fields: receipt_date was read",
+        "status": "flag",
+        "detail": "All Fields: receipt_date was not found on the page."
+      },
+      {
+        "id": "z9omfwy",
+        "label": "All Fields: total_paid_inr was read",
+        "status": "flag",
+        "detail": "All Fields: total_paid_inr was not found on the page."
+      },
+      {
+        "id": "9pi92vi",
+        "label": "All Fields: company_name was read",
+        "status": "fail",
+        "detail": "All Fields: company_name was not found on the page."
+      },
+      {
+        "id": "u735byp",
+        "label": "All Fields: employee_name was read",
+        "status": "fail",
+        "detail": "All Fields: employee_name was not found on the page."
+      },
+      {
+        "id": "jo4w29u",
+        "label": "All Fields: docs_present contains travel_form",
+        "status": "flag",
+        "detail": "All Fields: docs_present was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "8q0ogan",
+        "label": "All Fields: docs_present contains hotel_invoice",
+        "status": "flag",
+        "detail": "All Fields: docs_present was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "i0tzu9p",
+        "label": "All Fields: docs_present contains receipt",
+        "status": "flag",
+        "detail": "All Fields: docs_present was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "1quwh91",
+        "label": "All Fields: manager_approved equals true",
+        "status": "flag",
+        "detail": "All Fields: manager_approved was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "fq04vod",
+        "label": "All Fields: guest_name is the same name as All Fields: employee_name",
+        "status": "flag",
+        "detail": "All Fields: guest_name was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "68ps4e8",
+        "label": "All Fields: base_amount_inr was read",
+        "status": "flag",
+        "detail": "All Fields: base_amount_inr was not found on the page."
+      },
+      {
+        "id": "pvb9b7q",
+        "label": "All Fields: grand_total_inr was read",
+        "status": "flag",
+        "detail": "All Fields: grand_total_inr was not found on the page."
+      }
+    ],
+    "figures": []
+  },
+  "blocks": [
+    {
+      "id": "szmbbf8",
+      "title": "TC19",
+      "type": "document",
+      "status": "done",
+      "facts": {
+        "is_expected": true,
+        "document_type": "Travel Authorization & Expense Claim Form",
+        "reason": "The header explicitly labels it a Travel Authorization & Expense Claim Form for an employee's trip."
+      },
+      "text": "{\n  \"is_expected\": true,\n  \"document_type\": \"Travel Authorization & Expense Claim Form\",\n  \"reason\": \"The header explicitly labels it a Travel Authorization & Expense Claim Form for an employee's trip.\"\n}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "9wifooe",
+      "title": "Doc2Markup",
+      "type": "parse",
+      "status": "done",
+      "facts": {},
+      "text": "*Page 1*\n\n# Meridian Systems Pvt. Ltd.\nTravel Authorization & Expense Claim Form\n\nFORM TRV-01 | TC19\n\n| | |\n|---|---|\n| Employee Name | Kabir Malhotra |\n| Employee ID | EMP-9912 |\n| Department | AI Engineering |\n| Destination City | Bengaluru |\n| Approved Start Date | 2026-11-21 |\n| Approved End Date | 2026-11-23 |\n| Approved Budget Cap (INR) | INR 22,000 |\n| Hotel Tax Invoice (INR) | INR 11,760 |\n| Event / Cab Receipt (INR) | INR 2,800 |\n| Manager Approval | Approved by Suresh Nair (true) |\n\nRasterized Image-only page (non-selectable text) for OCR verification.\n\n---\n\n*Page 2*\n\n[No extractable content]\n\n---\n\n*Page 3*\n\n# Grand Horizon Residency, Bengaluru\nGSTIN: 27AABCG1234K1Z5 | TAX INVOICE\nINV-HTL-TC19\n\n| | |\n|---|---|\n| Guest Name | Kabir Malhotra |\n| Invoice Number | INV-HTL-TC19 |\n| Check-in Date | 2026-11-21 |\n| Check-out Date | 2026-11-23 |\n| Room Charges (INR) | INR 10,500 |\n| GST (12%) | INR 1,260 |\n| Grand Total (INR) | INR 11,760 |\n\nRasterized Image-only page (non-selectable text) for OCR verification.\n\n---\n\n*Page 4*\n\n# Conference Pass Receipt\nPayment Confirmation / Receipt\n\nRCP-TC19\n\n| | |\n|---|---|\n| Attendee / Passenger Name | Kabir Malhotra |\n| Receipt Date | 2026-11-22 |\n| Payment Mode | Corporate UPI / Card |\n| Total Paid (INR) | INR 2,800 |\n\nRasterized Image-only page (non-selectable text) for OCR verification.\n\n---\n\n*Page 5*\n\n[No extractable content]\n",
+      "note": "Parsed 5 pages as Markdown.",
+      "error": null
+    },
+    {
+      "id": "nkoo5ll",
+      "title": "All Fields",
+      "type": "extract",
+      "status": "error",
+      "facts": {},
+      "text": "",
+      "note": "Trying again (1 of 1) after: A question can include up to 4 pages. Each page uses a lot of the model's memory.",
+      "error": "A question can include up to 4 pages. Each page uses a lot of the model's memory."
+    }
+  ]
+}

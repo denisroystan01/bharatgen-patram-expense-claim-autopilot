@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC08,Document,is_expected,true
+TC08,Document,document_type,Travel Authorization & Expense Claim Form
+TC08,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer confirms it is a travel & expense reimbursement audit document."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC08
+
+| Employee Name | Neha Gupta | Employee ID | EMP-5011 |
+|---|---|---|---|
+| Department | Operations | Destination City | Delhi |
+| Approved Start Date | 2026-11-18 | Approved End Date | 2026-11-20 |
+| Approved Budget Cap (INR) | ₹18,000 | Claim Reference | CLM-TC08-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹8,960 |
+| Event / Cab Receipt | ₹1,500 |
+| Total Claimed Reimbursement | ₹10,460 |
+
+Manager Approval: Approved & Signed by Amit Patel on 2026-11-18 | manager_approved: true
+
+Synthetic test document (TC08) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Delhi
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC08
+
+| Guest Name | Rahul Sharma | Invoice Number | INV-HTML-TC08 |
+|---|---|---|---|
+| Check-in Date | 2026-11-18 | Check-out Date | 2026-11-20 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹8,000 |
+| GST (12%) | ₹960 |
+| Grand Total (INR) | ₹8,960 |
+
+Synthetic hotel tax invoice (TC08). All values are fictional.
+
+---
+
+*Page 3*
+
+# Airport Cab Receipt
+Payment Confirmation / Receipt
+
+RCP-TC08
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Neha Gupta |
+| Receipt Date | 2026-11-19 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,500 |
+
+Synthetic secondary expense receipt (TC08)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC08
+All Fields,Extract,employee_name,Neha Gupta
+All Fields,Extract,employee_id,EMP5011
+All Fields,Extract,department,Operations
+All Fields,Extract,destination_city,Delhi
+All Fields,Extract,approved_start_date,18/11/2026
+All Fields,Extract,approved_end_date,20/11/2026
+All Fields,Extract,approved_budget_cap,18000
+All Fields,Extract,claim_reference,CLMTC082026
+All Fields,Extract,reimbursement_amount,10460
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Rahul Sharma
+All Fields,Extract,check_in_date,18/11/2026
+All Fields,Extract,check_out_date,20/11/2026
+All Fields,Extract,base_amount_inr,8000
+All Fields,Extract,gst_amount_inr,960
+All Fields,Extract,grand_total_inr,8960
+All Fields,Extract,attendee_name,Neha Gupta
+All Fields,Extract,receipt_date,19/11/2026
+All Fields,Extract,total_paid_inr,1500
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

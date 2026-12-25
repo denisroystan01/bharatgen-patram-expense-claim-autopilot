@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC04,Document,is_expected,true
+TC04,Document,document_type,Travel Authorization & Expense Claim Form
+TC04,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC04
+
+| Employee Name | Priya Menon | Employee ID | EMP-1192 |
+|---|---|---|---|
+| Department | Finance | Destination City | Pune |
+| Approved Start Date | 2026-11-20 | Approved End Date | 2026-11-22 |
+| Approved Budget Cap (INR) | ₹15,000 | Claim Reference | CLM-TC04-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹11,200 |
+| Event / Cab Receipt | ₹3,800 |
+| Total Claimed Reimbursement | ₹15,000 |
+
+**Manager Approval:** Approved & Signed by Vikram Seth on 2026-11-20 |
+manager_approved: true
+
+Synthetic test document (TC04) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Pune
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC04
+
+| Guest Name | Priya Menon | Invoice Number | INV-HTML-TC04 |
+|---|---|---|---|
+| Check-in Date | 2026-11-20 | Check-out Date | 2026-11-22 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹10,000 |
+| GST (12%) | ₹1,200 |
+| Grand Total (INR) | ₹11,200 |
+
+Synthetic hotel tax invoice (TC04). All values are fictional.
+
+---
+
+*Page 3*
+
+# Summit Pass Receipt
+Payment Confirmation / Receipt
+RCP-TC04
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Priya Menon |
+| Receipt Date | 2026-11-22 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹3,800 |
+
+Synthetic secondary expense receipt (TC04)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC04
+All Fields,Extract,employee_name,Priya Menon
+All Fields,Extract,employee_id,EMP1192
+All Fields,Extract,department,Finance
+All Fields,Extract,destination_city,Pune
+All Fields,Extract,approved_start_date,20/11/2026
+All Fields,Extract,approved_end_date,22/11/2026
+All Fields,Extract,approved_budget_cap,15000
+All Fields,Extract,claim_reference,CLMTC042026
+All Fields,Extract,reimbursement_amount,15000
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Priya Menon
+All Fields,Extract,check_in_date,20/11/2026
+All Fields,Extract,check_out_date,22/11/2026
+All Fields,Extract,base_amount_inr,10000
+All Fields,Extract,gst_amount_inr,1200
+All Fields,Extract,grand_total_inr,11200
+All Fields,Extract,attendee_name,Priya Menon
+All Fields,Extract,receipt_date,22/11/2026
+All Fields,Extract,total_paid_inr,3800
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

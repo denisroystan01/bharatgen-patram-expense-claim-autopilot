@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC10,Document,is_expected,true
+TC10,Document,document_type,Travel Authorization & Expense Claim Form
+TC10,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC10
+
+| Employee Name | Divya Krishnan | Employee ID | EMP-7045 |
+|---|---|---|---|
+| Department | Security | Destination City | Bengaluru |
+| Approved Start Date | 2026-11-10 | Approved End Date | 2026-11-12 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC10-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹9,520 |
+| Event / Cab Receipt | ₹3,000 |
+| Total Claimed Reimbursement | ₹12,520 |
+
+**Manager Approval:** Approved & Signed by Suresh Nair on 2026-11-10 |
+manager_approved: true
+
+Synthetic test document (TC10) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Bengaluru
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC10
+
+| Guest Name | Divya Krishnan | Invoice Number | INV-HTML-TC10 |
+|---|---|---|---|
+| Check-in Date | 2026-11-10 | Check-out Date | 2026-11-12 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹8,500 |
+| GST (12%) | ₹1,020 |
+| Grand Total (INR) | ₹9,520 |
+
+Synthetic hotel tax invoice (TC10). All values are fictional.
+
+---
+
+*Page 3*
+
+Seminar Receipt
+Payment Confirmation / Receipt
+RCP-TC10
+
+| Attendee / Passenger Name | Ramesh Kumar |
+|---|---|
+| Receipt Date | 2026-11-16 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹3,000 |
+
+Synthetic secondary expense receipt (TC10)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC10
+All Fields,Extract,employee_name,Divya Krishnan
+All Fields,Extract,employee_id,EMP7045
+All Fields,Extract,department,Security
+All Fields,Extract,destination_city,Bengaluru
+All Fields,Extract,approved_start_date,10/11/2026
+All Fields,Extract,approved_end_date,12/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC102026
+All Fields,Extract,reimbursement_amount,12520
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Divya Krishnan
+All Fields,Extract,check_in_date,10/11/2026
+All Fields,Extract,check_out_date,12/11/2026
+All Fields,Extract,base_amount_inr,8500
+All Fields,Extract,gst_amount_inr,1020
+All Fields,Extract,grand_total_inr,9520
+All Fields,Extract,attendee_name,Ramesh Kumar
+All Fields,Extract,receipt_date,16/11/2026
+All Fields,Extract,total_paid_inr,3000
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

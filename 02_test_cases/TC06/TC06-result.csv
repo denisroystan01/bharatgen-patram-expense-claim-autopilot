@@ -1,0 +1,91 @@
+﻿Block,Kind,Field,Value
+TC06,Document,is_expected,true
+TC06,Document,document_type,Travel Authorization & Expense Claim Form
+TC06,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC06
+
+| Employee Name | Sneha Iyer | Employee ID | EMP-2219 |
+|---|---|---|---|
+| Department | Design | Destination City | Chennai |
+| Approved Start Date | 2026-11-05 | Approved End Date | 2026-11-07 |
+| Approved Budget Cap (INR) | ₹15,000 | Claim Reference | CLM-TC06-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹16,800 |
+| Event / Cab Receipt | ₹1,500 |
+| Total Claimed Reimbursement | ₹18,300 |
+
+**Manager Approval:** Approved & Signed by Raghav Rao on 2026-11-05 |
+manager_approved: true
+
+Synthetic test document (TC06) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Chennai
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTL-TC06
+
+| Guest Name | Sneha Iyer | Invoice Number | INV-HTL-TC06 |
+|---|---|---|---|
+| Check-in Date | 2026-11-05 | Check-out Date | 2026-11-07 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹15,000 |
+| GST (12%) | ₹1,800 |
+| Grand Total (INR) | ₹16,800 |
+
+Synthetic hotel tax invoice (TC06). All values are fictional.
+
+---
+
+*Page 3*
+
+# Workshop Fee Receipt
+Payment Confirmation / Receipt
+
+RCP-TC06
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Sneha Iyer |
+| Receipt Date | 2026-11-06 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,500 |
+
+Synthetic secondary expense receipt (TC06)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC06
+All Fields,Extract,employee_name,Sneha Iyer
+All Fields,Extract,employee_id,EMP2219
+All Fields,Extract,department,Design
+All Fields,Extract,destination_city,Chennai
+All Fields,Extract,approved_start_date,05/11/2026
+All Fields,Extract,approved_end_date,07/11/2026
+All Fields,Extract,approved_budget_cap,15000
+All Fields,Extract,claim_reference,CLMTC062026
+All Fields,Extract,reimbursement_amount,18300
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Sneha Iyer
+All Fields,Extract,check_in_date,05/11/2026
+All Fields,Extract,check_out_date,07/11/2026
+All Fields,Extract,base_amount_inr,15000
+All Fields,Extract,gst_amount_inr,1800
+All Fields,Extract,grand_total_inr,16800
+All Fields,Extract,attendee_name,Sneha Iyer
+All Fields,Extract,receipt_date,06/11/2026
+All Fields,Extract,total_paid_inr,1500
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

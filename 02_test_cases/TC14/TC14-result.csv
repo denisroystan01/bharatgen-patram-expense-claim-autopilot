@@ -1,0 +1,73 @@
+﻿Block,Kind,Field,Value
+TC14,Document,is_expected,true
+TC14,Document,document_type,Travel Authorization & Expense Claim Form
+TC14,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC14
+
+| Employee Name | Swati Kulkarni | Employee ID | EMP-2590 |
+|---|---|---|---|
+| Department | HR | Destination City | Mumbai |
+| Approved Start Date | 2026-11-08 | Approved End Date | 2026-11-10 |
+| Approved Budget Cap (INR) | ₹16,000 | Claim Reference | CLM-TC14-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,080 |
+| Event / Cab Receipt | Not Attached |
+| Total Claimed Reimbursement | ₹10,080 |
+
+**Manager Approval:** Approved & Signed by Kavita Desai on 2026-11-08 |
+manager_approved: true
+
+Synthetic test document (TC14) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+Grand Horizon Residency, Mumbai
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+INV-HTML-TC14
+
+| Guest Name | Swati Kulkarni | Invoice Number | INV-HTML-TC14 |
+|---|---|---|---|
+| Check-in Date | 2026-11-08 | Check-out Date | 2026-11-10 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹9,000 |
+| GST (12%) | ₹1,080 |
+| Grand Total (INR) | ₹10,080 |
+
+Synthetic hotel tax invoice (TC14). All values are fictional."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC14
+All Fields,Extract,employee_name,Swati Kulkarni
+All Fields,Extract,employee_id,EMP2590
+All Fields,Extract,department,HR
+All Fields,Extract,destination_city,Mumbai
+All Fields,Extract,approved_start_date,08/11/2026
+All Fields,Extract,approved_end_date,10/11/2026
+All Fields,Extract,approved_budget_cap,16000
+All Fields,Extract,claim_reference,CLMTC142026
+All Fields,Extract,reimbursement_amount,10080
+All Fields,Extract,docs_present,"travel_form, hotel_invoice"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Swati Kulkarni
+All Fields,Extract,check_in_date,08/11/2026
+All Fields,Extract,check_out_date,10/11/2026
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,1080
+All Fields,Extract,grand_total_inr,10080
+All Fields,Extract,attendee_name,
+All Fields,Extract,receipt_date,
+All Fields,Extract,total_paid_inr,
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

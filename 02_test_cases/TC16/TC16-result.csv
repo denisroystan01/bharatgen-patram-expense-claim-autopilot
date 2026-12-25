@@ -1,0 +1,89 @@
+﻿Block,Kind,Field,Value
+TC16,Document,is_expected,true
+TC16,Document,document_type,Travel Authorization & Expense Claim Form
+TC16,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+Travel Authorization & Expense Claim Form
+FORM TRV-01 | TC16
+
+| Employee Name | Ritu Sharma | Employee ID | EMP-4782 |
+|---|---|---|---|
+| Department | Marketing | Destination City | Kolkata |
+| Approved Start Date | 2026-11-23 | Approved End Date | 2026-11-25 |
+| Approved Budget Cap (INR) | ₹20,000 | Claim Reference | CLM-TC16-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹10,080 |
+| Event / Cab Receipt | ₹2,500 |
+| Total Claimed Reimbursement | ₹12,580 |
+
+Manager Approval: PENDING — Signature Missing | manager_approved: false
+
+Synthetic test document (TC16) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+# Grand Horizon Residency, Kolkata
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+
+INV-HTML-TC16
+
+| Guest Name | Ritu Sharma | Invoice Number | INV-HTML-TC16 |
+|---|---|---|---|
+| Check-in Date | 2026-11-23 | Check-out Date | 2026-11-25 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹9,000 |
+| GST (12%) | ₹1,080 |
+| Grand Total (INR) | ₹10,080 |
+
+Synthetic hotel tax invoice (TC16). All values are fictional.
+
+---
+
+*Page 3*
+
+# Event Pass Receipt
+Payment Confirmation / Receipt
+RCP-TC16
+
+| Attendee / Passenger Name | Ritu Sharma |
+| :--- | :--- |
+| Receipt Date | 2026-11-24 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹2,500 |
+
+Synthetic secondary expense receipt (TC16)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC16
+All Fields,Extract,employee_name,Ritu Sharma
+All Fields,Extract,employee_id,EMP4782
+All Fields,Extract,department,Marketing
+All Fields,Extract,destination_city,Kolkata
+All Fields,Extract,approved_start_date,23/11/2026
+All Fields,Extract,approved_end_date,25/11/2026
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC162026
+All Fields,Extract,reimbursement_amount,12580
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,False
+All Fields,Extract,guest_name,Ritu Sharma
+All Fields,Extract,check_in_date,23/11/2026
+All Fields,Extract,check_out_date,25/11/2026
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,1080
+All Fields,Extract,grand_total_inr,10080
+All Fields,Extract,attendee_name,Ritu Sharma
+All Fields,Extract,receipt_date,24/11/2026
+All Fields,Extract,total_paid_inr,2500
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

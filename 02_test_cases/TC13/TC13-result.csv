@@ -1,0 +1,91 @@
+﻿Block,Kind,Field,Value
+TC13,Document,is_expected,true
+TC13,Document,document_type,Travel Authorization & Expense Claim Form
+TC13,Document,reason,"The header explicitly labels it a Travel Authorization & Expense Claim Form, and the footer notes it is a synthetic test document for the Travel & Expense Reimbursement Audit."
+Doc2Markup,Parse,answer,"*Page 1*
+
+Meridian Systems Pvt. Ltd.
+FORM TRV-01 | TC13
+Travel Authorization & Expense Claim Form
+
+| Employee Name | Nikhil Joshi | Employee ID | EMP-1488 |
+|---|---|---|---|
+| Department | Analytics | Destination City | Hyderabad |
+| Approved Start Date | 2026-11-25 | Approved End Date | 2026-11-27 |
+| Approved Budget Cap (INR) | ₹18,000 | Claim Reference | CLM-TC13-2026 |
+
+## Claim Summary
+
+| Expense Category | Amount (INR) |
+|---|---|
+| Hotel Tax Invoice (incl. GST) | ₹8,960 |
+| Event / Cab Receipt | ₹1,750 |
+| Total Claimed Reimbursement | ₹10,710 |
+
+**Manager Approval:** Approved & Signed by Meera Joshi on 2026-11-25 |
+manager_approved: true
+
+Synthetic test document (TC13) for Track 1: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+# Grand Horizon Residency, Hyderabad
+GSTIN: 27AABCG1234K1Z5 | TAX INVOICE
+
+INV-HTL-TC13
+
+| Guest Name | Nikhil Joshi | Invoice Number | INV-HTL-TC13 |
+|---|---|---|---|
+| Check-in Date | 2026-11-25 | Check-out Date | 2026-11-27 |
+
+| Description | Amount (INR) |
+|---|---|
+| Room Accommodation Charges | ₹8,000 |
+| GST (12%) | ₹960 |
+| Grand Total (INR) | ₹8,960 |
+
+Synthetic hotel tax invoice (TC13). All values are fictional.
+
+---
+
+*Page 3*
+
+Airport Cab Receipt
+Payment Confirmation / Receipt
+RCP-TC13
+
+| | |
+|---|---|
+| Attendee / Passenger Name | Nikhil Joshi |
+| Receipt Date | 2026-11-26 |
+| Payment Mode | Corporate UPI / Card |
+| Total Paid (INR) | ₹1,750 |
+
+Synthetic secondary expense receipt (TC13)."
+All Fields,Extract,company_name,Meridian Systems Pvt. Ltd.
+All Fields,Extract,form_number,TRV01TC13
+All Fields,Extract,employee_name,Nikhil Joshi
+All Fields,Extract,employee_id,EMP1488
+All Fields,Extract,department,Analytics
+All Fields,Extract,destination_city,Hyderabad
+All Fields,Extract,approved_start_date,25/11/2026
+All Fields,Extract,approved_end_date,27/11/2026
+All Fields,Extract,approved_budget_cap,18000
+All Fields,Extract,claim_reference,CLMTC132026
+All Fields,Extract,reimbursement_amount,10710
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,Nikhil Joshi
+All Fields,Extract,check_in_date,25/11/2026
+All Fields,Extract,check_out_date,27/11/2026
+All Fields,Extract,base_amount_inr,8000
+All Fields,Extract,gst_amount_inr,960
+All Fields,Extract,grand_total_inr,8960
+All Fields,Extract,attendee_name,Nikhil Joshi
+All Fields,Extract,receipt_date,26/11/2026
+All Fields,Extract,total_paid_inr,1750
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]

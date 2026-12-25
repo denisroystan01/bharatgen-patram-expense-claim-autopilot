@@ -1,0 +1,315 @@
+{
+  "id": "9wvexj5",
+  "name": "Expense Claim Autopilot",
+  "blocks": [
+    {
+      "id": "szmbbf8",
+      "title": "TC01",
+      "after": [],
+      "type": "document",
+      "expected": "Employee travel and expense reimbursement document(s)",
+      "verify": true,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "TC01 Travel Expense Audit Packet.pdf"
+    },
+    {
+      "id": "9wifooe",
+      "title": "Doc2Markup",
+      "after": [
+        "szmbbf8"
+      ],
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      },
+      "type": "parse",
+      "doc": "szmbbf8",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "format": "md",
+      "when": null
+    },
+    {
+      "id": "nkoo5ll",
+      "title": "All Fields",
+      "after": [
+        "9wifooe"
+      ],
+      "onError": {
+        "mode": "stop",
+        "retries": 1
+      },
+      "type": "extract",
+      "doc": "szmbbf8",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "company_name",
+          "kind": "str",
+          "hint": "top left"
+        },
+        {
+          "key": "form_number",
+          "kind": "code",
+          "hint": "top right"
+        },
+        {
+          "key": "employee_name",
+          "kind": "str",
+          "hint": "employee table"
+        },
+        {
+          "key": "employee_id",
+          "kind": "code",
+          "hint": "employee table"
+        },
+        {
+          "key": "department",
+          "kind": "str",
+          "hint": "employee table"
+        },
+        {
+          "key": "destination_city",
+          "kind": "str",
+          "hint": "employee table"
+        },
+        {
+          "key": "approved_start_date",
+          "kind": "date",
+          "hint": "employee table"
+        },
+        {
+          "key": "approved_end_date",
+          "kind": "date",
+          "hint": "employee table"
+        },
+        {
+          "key": "approved_budget_cap",
+          "kind": "money",
+          "hint": "employee table"
+        },
+        {
+          "key": "claim_reference",
+          "kind": "code",
+          "hint": "employee table"
+        },
+        {
+          "key": "reimbursement_amount",
+          "kind": "money",
+          "hint": "claim summary"
+        },
+        {
+          "key": "docs_present",
+          "kind": "str",
+          "hint": "All pages — list document types found: travel_form, hotel_invoice, receipt, unknown"
+        },
+        {
+          "key": "manager_approved",
+          "kind": "str",
+          "hint": "Form TRV-01 signature box (true if signed/dated, false if missing/pending)"
+        },
+        {
+          "key": "guest_name",
+          "kind": "str",
+          "hint": "Hotel tax invoice"
+        },
+        {
+          "key": "check_in_date",
+          "kind": "date",
+          "hint": "Hotel tax invoice"
+        },
+        {
+          "key": "check_out_date",
+          "kind": "date",
+          "hint": "Hotel tax invoice"
+        },
+        {
+          "key": "base_amount_inr",
+          "kind": "money",
+          "hint": "Hotel tax invoice table"
+        },
+        {
+          "key": "gst_amount_inr",
+          "kind": "money",
+          "hint": "Hotel tax invoice table"
+        },
+        {
+          "key": "grand_total_inr",
+          "kind": "money",
+          "hint": "Hotel tax invoice grand total"
+        },
+        {
+          "key": "attendee_name",
+          "kind": "str",
+          "hint": "Event / cab receipt"
+        },
+        {
+          "key": "receipt_date",
+          "kind": "date",
+          "hint": "Event / cab receipt"
+        },
+        {
+          "key": "total_paid_inr",
+          "kind": "money",
+          "hint": "Event / cab receipt"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "zf3pr3v",
+      "title": "Check Fields",
+      "after": [
+        "nkoo5ll"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "8qf5m3i",
+          "field": "nkoo5ll.check_in_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "8y8ldro",
+          "field": "nkoo5ll.check_out_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "opk79qf",
+          "field": "nkoo5ll.gst_amount_inr",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "gc6f7ch",
+          "field": "nkoo5ll.receipt_date",
+          "op": "present",
+          "value": "gstin",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "z9omfwy",
+          "field": "nkoo5ll.total_paid_inr",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "9pi92vi",
+          "field": "nkoo5ll.company_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "u735byp",
+          "field": "nkoo5ll.employee_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "jo4w29u",
+          "field": "nkoo5ll.docs_present",
+          "op": "contains",
+          "value": "travel_form",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "8q0ogan",
+          "field": "nkoo5ll.docs_present",
+          "op": "contains",
+          "value": "hotel_invoice",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "i0tzu9p",
+          "field": "nkoo5ll.docs_present",
+          "op": "contains",
+          "value": "receipt",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "1quwh91",
+          "field": "nkoo5ll.manager_approved",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "fq04vod",
+          "field": "nkoo5ll.guest_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "80",
+          "other": "nkoo5ll.employee_name",
+          "severity": "fail"
+        },
+        {
+          "id": "68ps4e8",
+          "field": "nkoo5ll.base_amount_inr",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "pvb9b7q",
+          "field": "nkoo5ll.grand_total_inr",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "pvcn2qz",
+      "title": "Final review",
+      "after": [
+        "zf3pr3v"
+      ],
+      "type": "review",
+      "instruction": "One or more critical fields (such as dates, GST breakdown, or invoice total) could not be read reliably—likely due to blur, fading, or a rubber stamp overlap. Inspect the original uploaded PDF manually, verify the flagged value(s), and choose Approve or Reject.",
+      "editable": true,
+      "when": null
+    }
+  ],
+  "version": 2
+}

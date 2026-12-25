@@ -1,0 +1,90 @@
+﻿Block,Kind,Field,Value
+TC28,Document,is_expected,true
+TC28,Document,document_type,Travel Claim Form
+TC28,Document,reason,The header explicitly labels it a 'Travel Claim Form' for employee reimbursement.
+Doc2Markup,Parse,answer,"*Page 1*
+
+मेरिडियन सिस्टम्स प्राइवेट लिमिटेड
+यात्रा स्वीकृति एवं व्यय प्रतिपूर्ति प्रपत्र (Travel Claim Form)
+FORM TRV-०९ | TC२८
+
+| कर्मचारी का नाम | अमित देशमुख | कर्मचारी आईडी | EMP-९५०५ |
+|---|---|---|---|
+| विभाग | वित्त विभाग | गंतव्य शहर | नागपुर |
+| स्वीकृत प्रारंभ तिथि | २०२६-१२-१५ | स्वीकृत समाप्ति तिथि | २०२६-१२-१७ |
+| स्वीकृत बजट सीमा (INR) | ₹२०,००० | दावा संदर्भ संख्या | CLM-TC२८-२०२६ |
+
+## व्यय विवरण (Claim Summary)
+
+| व्यय श्रेणी | राशि (INR) |
+|---|---|
+| होटल कर चालान (जीएसटी सहित) | ₹१०,०८० |
+| टेक्सी / सम्मेलन रसीद | ₹९,५०० |
+| कुल दावा राशि | ₹१९,५८० |
+
+प्रबंधक स्वीकृति (Manager Approval): स्वीकृत एवं हस्ताक्षरित — रोहित जोशी (२०२६-१२-१५) |
+manager_approved: true
+
+कृत्रिम हिंदी परीक्षण दस्तावेज (TC२८) — Track ९: Travel & Expense Reimbursement Audit.
+
+---
+
+*Page 2*
+
+ग्रेंड होराइजन रेजीडेंसी, नागपुर
+INV-HTL-TC2c
+जीएसटीआईएन: २७AABBCG९२३४K९२५ | कर चालान (TAX INVOICE)
+
+| अतिथि का नाम | अमित देशमुख | चालान संख्या | INV-HTL-TC2c |
+|---|---|---|---|
+| चेक-इन तिथि | २०२६-१२-१५ | चेक-आउट तिथि | २०२६-१२-१७ |
+
+| विवरण | राशि (INR) |
+|---|---|
+| कमरे का किराया (Room Charges) | ₹९,००० |
+| जीएसटी (१२%) | ₹९,०८० |
+| कुल राशि (Grand Total) | ₹१०,०८० |
+
+कृत्रिम हिंदी होटल कर चालान (TC2c)। सभी विवरण काल्पनिक हैं।
+
+---
+
+*Page 3*
+
+# टैक्सी भुगतान रसीद
+भुगतान पुष्टि / रसीद (Payment Receipt)
+
+RCP-TCर०
+
+| यात्री / प्रतिभागी का नाम | अमित देशमुख |
+|---|---|
+| रसीद की तिथि | २०२६-१२-१६ |
+| भुगतान का माध्यम | कॉर्पोरेट यूपीआई / कार्ड |
+| कुल भुगतान (Total Paid INR) | ₹९,५०० |
+
+कृत्रिम हिंदी रसीद (TCर०) — बहुभाषी ओसीआर परीक्षण के लिए।"
+All Fields,Extract,company_name,मेरिडियन सिस्टम्स प्राइवेट लिमिटेड
+All Fields,Extract,form_number,TRV01TC2C
+All Fields,Extract,employee_name,अमित देशमुख
+All Fields,Extract,employee_id,EMP9404
+All Fields,Extract,department,वित्त विभाग
+All Fields,Extract,destination_city,नागपुर
+All Fields,Extract,approved_start_date,24/02/2024
+All Fields,Extract,approved_end_date,26/02/2024
+All Fields,Extract,approved_budget_cap,20000
+All Fields,Extract,claim_reference,CLMTC2C2024
+All Fields,Extract,reimbursement_amount,10460
+All Fields,Extract,docs_present,"travel_form, hotel_invoice, receipt"
+All Fields,Extract,manager_approved,True
+All Fields,Extract,guest_name,अमित देशमुख
+All Fields,Extract,check_in_date,24/02/2024
+All Fields,Extract,check_out_date,26/02/2024
+All Fields,Extract,base_amount_inr,9000
+All Fields,Extract,gst_amount_inr,900
+All Fields,Extract,grand_total_inr,9900
+All Fields,Extract,attendee_name,अमित देशमुख
+All Fields,Extract,receipt_date,26/02/2024
+All Fields,Extract,total_paid_inr,9400
+Final review,Review,approved,true
+Final review,Review,outcome,approve
+Final review,Review,edited,[]
