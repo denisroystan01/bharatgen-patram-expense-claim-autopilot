@@ -40,9 +40,9 @@ Pipeline:
   - `travel_expense_audit_final_results_tc01_tc29_6col.md`
   - `travel_expense_audit_final_results_tc01_tc29_6col.csv`
 - `04_writeup/`
-  - `Expense_Claim_Autopilot_Writeup.pdf` — 2-page Track 1 submission write-up
+  - `Expense_Claim_Autopilot_Writeup.pdf` — 2-page write-up
 - `05_demo_video/`
-  - `Expense_Claim_Autopilot_Demo.mp4` (or `DEMO_LINK.txt` if hosted on YouTube/Drive)
+  - `Expense_Claim_Autopilot_Demo.mp4`
 - `README.md`
 
 ---
